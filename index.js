@@ -11,9 +11,6 @@ if (r % 7 === 0){
 } 
 
  luas = pi * r * r
-console.log(luas)
  keliling = 2 * pi * r
-console.log(keliling)
-
-
-
+ 
+ console.log(luas,keliling)
