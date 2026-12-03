@@ -1,26 +1,26 @@
-function tentukanPi(jariJari){
-    if(jariJari % 7 === 0){
-        return 22/ 7
-    } else {
-        return 3.14
-    }
+function determinePi(radius) {
+    return radius % 7 === 0 ? 22 / 7 : 3.14;
 }
 
-function hitungLuas(luas) {
-    const pi = tentukanPi(luas)
-    return pi * luas * luas
+function calculateArea(radius) {
+    const pi = determinePi(radius);
+    return pi * radius * radius;
 }
 
-function hitungKeliling(keliling){
-    const pi = tentukanPi(keliling)
-    return 2 * pi * keliling
+function calculateCircumference(radius) {
+    const pi = determinePi(radius);
+    return 2 * pi * radius;
 }
 
-function tampilkanHasilLingkaran(hasil){
-    const luas = hitungLuas(hasil)
-    const keliling = hitungKeliling(hasil)
-    console.log(luas,keliling)
+function calculateCircle(radius) {
+    return {
+        radius,
+        area: calculateArea(radius),
+        circumference: calculateCircumference(radius),
+    };
 }
 
-const r = 12
-tampilkanHasilLingkaran(r)
+const r = 12;
+const result = calculateCircle(r);
+
+console.log(result.area, result.circumference);
