@@ -28,6 +28,10 @@ const circleCalculator = {
     },
 };
 
-const result = circleCalculator.calculateAll();
+let result = circleCalculator.calculateAll();
+console.log(result.area, result.circumference, result.circumference);
 
-console.log(result.area, result.circumference);
+circleCalculator.radius = 14
+result = circleCalculator.calculateAll()
+console.log(result.radius, result.area, result.circumference)
+
