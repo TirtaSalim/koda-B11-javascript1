@@ -1,16 +1,26 @@
+function tentukanPi(jariJari){
+    if(jariJari % 7 === 0){
+        return 22/ 7
+    } else {
+        return 3.14
+    }
+}
+
+function hitungLuas(jariJari) {
+    const pi = tentukanPi(jariJari)
+    return pi * jariJari * jariJari
+}
+
+function hitungKeliling(jariJari){
+    const pi = tentukanPi(jariJari)
+    return 2 * pi * jariJari
+}
+
+function tampilkanHasilLingkaran(jariJari){
+    const luas = hitungLuas(jariJari)
+    const keliling = hitungKeliling(jariJari)
+    console.log(luas,keliling)
+}
+
 const r = 12
-
-let pi = 0
-let luas = 0
-let keliling = 0
-
-if (r % 7 === 0){
-    pi = 22/7
-}else {
-   pi =  3.14
-} 
-
- luas = pi * r * r
- keliling = 2 * pi * r
- 
- console.log(luas,keliling)
+tampilkanHasilLingkaran(r)
