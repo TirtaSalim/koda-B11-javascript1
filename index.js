@@ -1,6 +1,14 @@
+
+function areaFormula(pi, radius) {
+    return pi * radius * radius;
+}
+
+function circumferenceFormula(pi, radius) {
+    return 2 * pi * radius;
+}
+
 const circleCalculator = {
     radius: 12,
-
     determinePi() {
         if (this.radius % 7 === 0) {
             return 22 / 7;
@@ -9,29 +17,25 @@ const circleCalculator = {
         }
     },
 
-    calculateArea() {
-        const pi = this.determinePi();
-        return pi * this.radius * this.radius;
-    },
 
-    calculateCircumference() {
+    calculate(callback) {
         const pi = this.determinePi();
-        return 2 * pi * this.radius;
+        return callback(pi, this.radius);
     },
 
     calculateAll() {
         return {
             radius: this.radius,
-            area: this.calculateArea(),
-            circumference: this.calculateCircumference(),
+            area: this.calculate(areaFormula),
+            circumference: this.calculate(circumferenceFormula),
         };
     },
 };
 
+
 let result = circleCalculator.calculateAll();
-console.log(result.area, result.circumference, result.circumference);
+console.log(result.radius, result.area, result.circumference);
 
-circleCalculator.radius = 14
-result = circleCalculator.calculateAll()
-console.log(result.radius, result.area, result.circumference)
-
+circleCalculator.radius = 15;
+result = circleCalculator.calculateAll();
+console.log(result.radius, result.area, result.circumference);
