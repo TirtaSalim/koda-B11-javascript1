@@ -6,19 +6,19 @@ function tentukanPi(jariJari){
     }
 }
 
-function hitungLuas(jariJari) {
-    const pi = tentukanPi(jariJari)
-    return pi * jariJari * jariJari
+function hitungLuas(luas) {
+    const pi = tentukanPi(luas)
+    return pi * luas * luas
 }
 
-function hitungKeliling(jariJari){
-    const pi = tentukanPi(jariJari)
-    return 2 * pi * jariJari
+function hitungKeliling(keliling){
+    const pi = tentukanPi(keliling)
+    return 2 * pi * keliling
 }
 
-function tampilkanHasilLingkaran(jariJari){
-    const luas = hitungLuas(jariJari)
-    const keliling = hitungKeliling(jariJari)
+function tampilkanHasilLingkaran(hasil){
+    const luas = hitungLuas(hasil)
+    const keliling = hitungKeliling(hasil)
     console.log(luas,keliling)
 }
 
