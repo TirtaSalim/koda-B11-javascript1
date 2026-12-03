@@ -1,15 +1,3 @@
-```mermaid
+## penjelasan cara kerja ##
 
-flowchart TD
-    A((Mulai)) --> B[/ r/]
-    B --> C{r % 7 == 0?}
-    C -->|ya| D[ PI 22/7]
-    C -->|Tidak | E[ PI 3.14]
-    D -->F["L = π * r * r"]
-    E --> F
-    F --> G["K = 2 * π * r"]
-    G --> H[/L, K/]
-    H --> I(((Selesai)))
-
-
-```
+Disini saya membungkus logika menghitung luas dan keliling lingkaran dalam objek literral circleCalculator supaya terorganisir dalam satu modul , alurnya itu dimulai saat circleCalculator.calculateAll(r)dipanggil dengan input r= 12. Di dalam calculatteAll , saya memanggil this.calculateArea(radius) dan this.calculateCircumference(radiu). keduanya itu sama sama manggil this.deteminePi(radius) untuk mengecek apakah radius % 7 === 0? kalo iya pakai 22/7 dan kalo tidak pakai 3.14 . nah setelah masing masing rumus dihitung, calculateAll mengembalikan objek baru yang berisi (radius, area ,circumference) . Secara desain , method method perhitungannya itu saya jaga supaya tetap pure agar  tidak memutasi state di dalam  objek maupun variable di luar .
